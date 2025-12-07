@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Parent Registration Form</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm;
+        }
+
+        body {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 12pt;
+            line-height: 1.5;
+            color: #000;
+            background: #fff;
+        }
+
+        .page {
+            width: 170mm;
+            /* A4 width minus margins */
+            min-height: 257mm;
+            /* A4 height minus margins */
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            /* Visible on screen */
+            background: white;
+            box-sizing: border-box;
+            page-break-after: always;
+            position: relative;
+        }
+
+        @media print {
+            body {
+                background: none;
+            }
+
+            .page {
+                border: none;
+                margin: 0;
+                padding: 0;
+                width: auto;
+                height: auto;
+            }
+
+            .no-print {
+                display: none;
+            }
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #000;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+        }
+
+        .header h1 {
+            margin: 0;
+            text-transform: uppercase;
+            font-size: 18pt;
+        }
+
+        .header p {
+            margin: 5px 0 0;
+            font-size: 10pt;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-weight: bold;
+            text-transform: uppercase;
+            border-bottom: 1px solid #000;
+            margin-bottom: 10px;
+            padding-bottom: 2px;
+            font-size: 11pt;
+            background-color: #eee;
+            padding-left: 5px;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .row {
+            display: flex;
+            margin-bottom: 8px;
+        }
+
+        .col {
+            flex: 1;
+            display: flex;
+        }
+
+        .label {
+            font-weight: bold;
+            width: 140px;
+        }
+
+        .value {
+            border-bottom: 1px dotted #999;
+            flex: 1;
+            padding-left: 5px;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 9pt;
+            border-top: 1px solid #000;
+            padding-top: 10px;
+        }
+
+        .photo-box {
+            position: absolute;
+            top: 20px;
+
+            </div><div class="photo-box">Passport Photo </div><div class="section"><div class="section-title">Parent / Guardian Information</div><div class="row"><div class="col"><span class="label">Full Name:</span><span class="value"> {
+                    {
+                    parent.full_name
+                }
+            }
+
+            </span></div></div><div class="row"><div class="col"><span class="label">Occupation:</span><span class="value"> {
+                    {
+                    parent.occupation|default: "-"
+                }
+            }
+
+            </span></div></div><div class="row"><div class="col"><span class="label">Email:</span><span class="value"> {
+                    {
+                    parent.email
+                }
+            }
+
+            </span></div></div><div class="row"><div class="col"><span class="label">Phone Number:</span><span class="value"> {
+                    {
+                    parent.phone_number
+                }
+            }
+
+            </span></div><div class="col" style="margin-left: 20px;"><span class="label">Alt. Phone:</span><span class="value"> {
+                    {
+                    parent.alternate_phone|default: "-"
+                }
+            }
+
+            </span></div></div></div><div class="section"><div class="section-title">Student Details</div><div class="row"><div class="col"><span class="label">Student Name:</span><span class="value"> {
+                    {
+                    parent.student_name
+                }
+            }
+
+            </span></div></div><div class="row"><div class="col"><span class="label">Class / Grade:</span><span class="value"> {
+                    {
+                    parent.student_class
+                }
+            }
+
+            </span></div><div class="col" style="margin-left: 20px;"><span class="label">Roll Number:</span><span class="value"> {
+                    {
+                    parent.student_roll_number
+                }
+            }
+
+            </span></div></div><div class="row"><div class="col"><span class="label">Preferred Subjects:</span><span class="value"> {
+                    {
+                    parent.get_preferred_subjects_display
+                }
+            }
+
+            </span></div></div></div><div class="section"><div class="section-title">Address Information</div><div class="row"><div class="col"><span class="label">Address:</span><span class="value"> {
+                    {
+                    parent.address
+                }
+            }
+
+            </span></div></div><div class="row"><div class="col"><span class="label">City:</span><span class="value"> {
+                    {
+                    parent.city
+                }
+            }
+
+            </span></div><div class="col" style="margin-left: 20px;"><span class="label">State:</span><span class="value"> {
+                    {
+                    parent.state
+                }
+            }
+
+            </span></div><div class="col" style="margin-left: 20px;"><span class="label">Pincode:</span><span class="value"> {
+                    {
+                    parent.pincode
+                }
+            }
+
+            </span></div></div></div><div class="section"><div class="section-title">Office Use Only</div><div class="row"><div class="col"><span class="label">Registration Date:</span><span class="value"> {
+                    {
+                    parent.registration_date
+                }
+            }
+
+            </span></div><div class="col" style="margin-left: 20px;"><span class="label">Status:</span><span class="value"> {
+                % if parent.is_active %
+            }
+
+            Active {
+                % else %
+            }
+
+            Inactive {
+                % endif %
+            }
+
+            </span></div></div><div class="row"><div class="col"><span class="label">Registered Via:</span><span class="value"> {
+                % if parent.qr_code_used %
+            }
+
+            QR Scan {
+                % else %
+            }
+
+            Manual Entry {
+                % endif %
+            }
+
+            </span></div></div><div class="row" style="margin-top: 40px;"><div class="col"><span class="label">Signature:</span><span class="value" style="border-bottom: 1px solid #000;"></span></div></div></div><div class="footer"><p>Generated by Student Tutorial Platform | {
+                    {
+                    parent.id
+                }
+            }
+
+            </p></div></div> {
+                % endfor %
+            }
+
+            </div></body></html>
